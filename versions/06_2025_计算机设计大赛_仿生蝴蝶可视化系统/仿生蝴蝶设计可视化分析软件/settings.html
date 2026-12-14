@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>仿生蝴蝶设计可视化分析系统 - 参数设置</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/settings.css">
+    <link href="https://cdn.jsdelivr.net/npm/@mdi/font@6.5.95/css/materialdesignicons.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="settings-container">
+        <div class="settings-header">
+            <div class="header-left">
+                <h1>参数设置</h1>
+                <div class="breadcrumb">
+                    <span>主页</span>
+                    <i class="mdi mdi-chevron-right"></i>
+                    <span class="current">参数设置</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="import-btn">
+                    <i class="mdi mdi-upload"></i>
+                    导入配置
+                </button>
+                <button class="export-btn">
+                    <i class="mdi mdi-download"></i>
+                    导出配置
+                </button>
+            </div>
+        </div>
+
+        <div class="settings-content">
+            <div class="sidebar">
+                <div class="search-box">
+                    <i class="mdi mdi-magnify"></i>
+                    <input type="text" placeholder="搜索参数...">
+                </div>
+                <div class="category-list">
+                    <div class="category active">
+                        <i class="mdi mdi-butterfly"></i>
+                        机翼参数
+                    </div>
+                    <div class="category">
+                        <i class="mdi mdi-airplane"></i>
+                        飞行参数
+                    </div>
+                    <div class="category">
+                        <i class="mdi mdi-material-design"></i>
+                        材料参数
+                    </div>
+                    <div class="category">
+                        <i class="mdi mdi-engine"></i>
+                        动力参数
+                    </div>
+                    <div class="category">
+                        <i class="mdi mdi-cog"></i>
+                        控制参数
+                    </div>
+                </div>
+            </div>
+
+            <div class="main-content">
+                <div class="param-section">
+                    <div class="section-header">
+                        <h2>机翼参数</h2>
+                        <div class="tools">
+                            <button class="tool-btn" title="重置为默认值">
+                                <i class="mdi mdi-restore"></i>
+                            </button>
+                            <button class="tool-btn" title="批量编辑">
+                                <i class="mdi mdi-pencil-box-multiple"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="param-grid">
+                        <div class="param-group">
+                            <h3>基础尺寸</h3>
+                            <div class="param-item">
+                                <label>翼展长度 (mm)</label>
+                                <div class="input-with-slider">
+                                    <input type="number" min="50" max="200" value="120">
+                                    <input type="range" min="50" max="200" value="120">
+                                </div>
+                            </div>
+                            <div class="param-item">
+                                <label>翼弦长度 (mm)</label>
+                                <div class="input-with-slider">
+                                    <input type="number" min="20" max="100" value="60">
+                                    <input type="range" min="20" max="100" value="60">
+                                </div>
+                            </div>
+                            <div class="param-item">
+                                <label>翼面积 (mm²)</label>
+                                <div class="input-with-slider">
+                                    <input type="number" min="1000" max="10000" value="4800">
+                                    <input type="range" min="1000" max="10000" value="4800">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="param-group">
+                            <h3>角度设置</h3>
+                            <div class="param-item">
+                                <label>扭转角度 (°)</label>
+                                <div class="input-with-slider">
+                                    <input type="number" min="0" max="45" value="15">
+                                    <input type="range" min="0" max="45" value="15">
+                                </div>
+                            </div>
+                            <div class="param-item">
+                                <label>展向角度 (°)</label>
+                                <div class="input-with-slider">
+                                    <input type="number" min="0" max="90" value="30">
+                                    <input type="range" min="0" max="90" value="30">
+                                </div>
+                            </div>
+                            <div class="param-item">
+                                <label>迎角 (°)</label>
+                                <div class="input-with-slider">
+                                    <input type="number" min="-10" max="20" value="5">
+                                    <input type="range" min="-10" max="20" value="5">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="param-group">
+                            <h3>形状参数</h3>
+                            <div class="param-item">
+                                <label>前缘曲率</label>
+                                <select class="styled-select">
+                                    <option>低曲率</option>
+                                    <option selected>中等曲率</option>
+                                    <option>高曲率</option>
+                                </select>
+                            </div>
+                            <div class="param-item">
+                                <label>翼型选择</label>
+                                <select class="styled-select">
+                                    <option>NACA0012</option>
+                                    <option selected>NACA4412</option>
+                                    <option>NACA6412</option>
+                                </select>
+                            </div>
+                            <div class="param-item">
+                                <label>翼尖形状</label>
+                                <select class="styled-select">
+                                    <option>椭圆形</option>
+                                    <option selected>尖锐型</option>
+                                    <option>矩形</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="settings-footer">
+            <div class="message-box" id="messageBox">
+                <div class="message success">
+                    <i class="mdi mdi-check-circle"></i>
+                    <span>参数设置已成功保存</span>
+                </div>
+            </div>
+            <div class="action-buttons">
+                <button class="cancel-btn">
+                    <i class="mdi mdi-close"></i>
+                    取消
+                </button>
+                <button class="reset-btn">
+                    <i class="mdi mdi-refresh"></i>
+                    重置
+                </button>
+                <button class="apply-btn">
+                    <i class="mdi mdi-check"></i>
+                    应用设置
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="apply-dialog" id="applyDialog">
+        <div class="dialog-content">
+            <div class="dialog-header">
+                <h3>应用参数设置</h3>
+                <button class="close-btn">
+                    <i class="mdi mdi-close"></i>
+                </button>
+            </div>
+            <div class="dialog-body">
+                <div class="settings-summary">
+                    <div class="summary-group">
+                        <h4>机翼参数</h4>
+                        <div class="summary-item">
+                            <span class="item-label">翼展长度:</span>
+                            <span class="item-value">120 mm</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="item-label">翼弦长度:</span>
+                            <span class="item-value">60 mm</span>
+                        </div>
+                    </div>
+                    <div class="summary-group">
+                        <h4>材料参数</h4>
+                        <div class="summary-item">
+                            <span class="item-label">翼膜材料:</span>
+                            <span class="item-value">尼龙膜</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="item-label">骨架材料:</span>
+                            <span class="item-value">碳纤维杆</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="confirmation-text">
+                    <i class="mdi mdi-alert"></i>
+                    <p>确认要应用这些参数设置吗？这将更新当前项目的所有相关配置。</p>
+                </div>
+            </div>
+            <div class="dialog-footer">
+                <button class="cancel-btn">
+                    <i class="mdi mdi-close"></i>
+                    取消
+                </button>
+                <button class="confirm-btn">
+                    <i class="mdi mdi-check"></i>
+                    确认应用
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/common.js"></script>
+    <script src="js/settings.js"></script>
+</body>
+</html> 

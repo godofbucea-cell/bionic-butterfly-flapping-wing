@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>仿生蝴蝶设计可视化分析软件 - 登录</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/login.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="forms-container">
+            <div class="forms-wrapper">
+                <!-- 登录表单 -->
+                <form class="login-form" id="loginForm">
+                    <div class="logo-container">
+                        <svg class="butterfly-logo" viewBox="0 0 24 24">
+                            <path d="M12,2L9.7,4.3l2.3,2.3L14.3,4.3L12,2z M7.5,5.5L4,9l3.5,3.5L11,9L7.5,5.5z M16.5,5.5L13,9l3.5,3.5L20,9L16.5,5.5z 
+                                   M12,10.5l-2.3,2.3l2.3,2.3l2.3-2.3L12,10.5z M7.5,15.5L4,19l3.5,3.5L11,19L7.5,15.5z M16.5,15.5L13,19l3.5,3.5L20,19L16.5,15.5z"/>
+                        </svg>
+                        <h2>仿生蝴蝶设计可视化分析软件</h2>
+                    </div>
+                    <p class="welcome-text">欢迎回来！请登录您的账号</p>
+                    
+                    <div class="input-group">
+                        <div class="input-field">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="loginUsername" placeholder="用户名" required>
+                        </div>
+                        <div class="input-field">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="loginPassword" placeholder="密码" required>
+                            <i class="fas fa-eye-slash toggle-password"></i>
+                        </div>
+                    </div>
+
+                    <div class="remember-forgot">
+                        <label class="remember-me">
+                            <input type="checkbox" id="rememberMe">
+                            <span class="checkmark"></span>
+                            记住我
+                        </label>
+                        <a href="#" class="forgot-password">忘记密码？</a>
+                    </div>
+
+                    <button type="submit" class="submit-btn">登录</button>
+                    
+                    <div class="social-login">
+                        <p>其他登录方式</p>
+                        <div class="social-icons">
+                            <a href="#" class="social-icon"><i class="fab fa-weixin"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-qq"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-weibo"></i></a>
+                        </div>
+                    </div>
+
+                    <p class="switch-form-text">
+                        还没有账号？<a href="#" class="switch-btn" data-form="register">立即注册</a>
+                    </p>
+                </form>
+
+                <!-- 注册表单 -->
+                <form class="register-form hidden" id="registerForm">
+                    <div class="logo-container">
+                        <i class="fas fa-butterfly"></i>
+                        <h2>创建新账号</h2>
+                    </div>
+                    <p class="welcome-text">填写信息，开始您的设计之旅</p>
+
+                    <div class="input-group">
+                        <div class="input-field">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="registerUsername" placeholder="用户名" required>
+                        </div>
+                        <div class="input-field">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="registerEmail" placeholder="电子邮箱" required>
+                        </div>
+                        <div class="input-field">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="registerPassword" placeholder="密码" required>
+                            <i class="fas fa-eye-slash toggle-password"></i>
+                        </div>
+                        <div class="input-field">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="confirmPassword" placeholder="确认密码" required>
+                            <i class="fas fa-eye-slash toggle-password"></i>
+                        </div>
+                    </div>
+
+                    <div class="terms">
+                        <label class="remember-me">
+                            <input type="checkbox" required>
+                            <span class="checkmark"></span>
+                            我同意<a href="#">服务条款</a>和<a href="#">隐私政策</a>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="submit-btn">注册</button>
+
+                    <p class="switch-form-text">
+                        已有账号？<a href="#" class="switch-btn" data-form="login">返回登录</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+
+        <div class="decoration-container">
+            <div class="decoration-content">
+                <div class="butterfly-animation">
+                    <svg class="butterfly-logo large" viewBox="0 0 24 24">
+                        <path d="M12,2L9.7,4.3l2.3,2.3L14.3,4.3L12,2z M7.5,5.5L4,9l3.5,3.5L11,9L7.5,5.5z M16.5,5.5L13,9l3.5,3.5L20,9L16.5,5.5z 
+                               M12,10.5l-2.3,2.3l2.3,2.3l2.3-2.3L12,10.5z M7.5,15.5L4,19l3.5,3.5L11,19L7.5,15.5z M16.5,15.5L13,19l3.5,3.5L20,19L16.5,15.5z"/>
+                    </svg>
+                </div>
+                <h1>探索仿生设计的奥秘</h1>
+                <p>让我们一起开启生物启发的设计之旅</p>
+            </div>
+        </div>
+    </div>
+    <script src="js/login.js"></script>
+</body>
+</html> 

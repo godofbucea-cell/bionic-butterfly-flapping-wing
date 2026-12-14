@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>仿生蝴蝶设计可视化分析软件 - 设计</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/design.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="css/dialog.css">
+    
+    <!-- 按正确顺序引入Three.js相关文件 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/controls/OrbitControls.js"></script>
+    <!-- 确保design.js最后加载 -->
+    <script src="js/design.js" defer></script>
+</head>
+<body>
+    <main class="design-content">
+        <!-- 工具栏 -->
+        <div class="toolbar">
+            <div class="tool-group">
+                <button class="tool-btn active" title="选择工具">
+                    <i class="fas fa-mouse-pointer"></i>
+                </button>
+                <button class="tool-btn" title="移动工具">
+                    <i class="fas fa-arrows-alt"></i>
+                </button>
+                <button class="tool-btn" title="缩放工具">
+                    <i class="fas fa-search-plus"></i>
+                </button>
+                <button class="tool-btn" title="旋转工具">
+                    <i class="fas fa-sync-alt"></i>
+                </button>
+            </div>
+            <div class="tool-group">
+                <button class="tool-btn" title="绘制曲线">
+                    <i class="fas fa-pen"></i>
+                </button>
+                <button class="tool-btn" title="添加控制点">
+                    <i class="fas fa-dot-circle"></i>
+                </button>
+                <button class="tool-btn" title="编辑路径">
+                    <i class="fas fa-vector-square"></i>
+                </button>
+                <button class="tool-btn" title="测量工具">
+                    <i class="fas fa-ruler-combined"></i>
+                </button>
+            </div>
+            <div class="tool-group">
+                <button class="tool-btn" title="对称工具">
+                    <i class="fas fa-columns"></i>
+                </button>
+                <button class="tool-btn" title="阵列工具">
+                    <i class="fas fa-border-all"></i>
+                </button>
+                <button class="tool-btn" title="变形工具">
+                    <i class="fas fa-draw-polygon"></i>
+                </button>
+            </div>
+            <button id="wingDesignBtn" class="tool-button">
+                <i class="fas fa-feather-alt"></i>
+                翅膀设计
+            </button>
+            <button id="structureAnalysisBtn" class="tool-button">
+                <i class="fas fa-project-diagram"></i>
+                结构分析
+            </button>
+            <button id="motionSimulationBtn" class="tool-button">
+                <i class="fas fa-running"></i>
+                运动仿真
+            </button>
+            <button id="optimizationBtn" class="tool-button">
+                <i class="fas fa-magic"></i>
+                优化建议
+            </button>
+        </div>
+
+        <!-- 主要设计区域 -->
+        <div class="design-workspace">
+            <!-- 参数面板 -->
+            <div class="parameter-panel">
+                <div class="panel-header">
+                    <h3>设计参数</h3>
+                    <button class="panel-toggle"><i class="fas fa-chevron-left"></i></button>
+                </div>
+                <div class="parameter-groups">
+                    <div class="parameter-group">
+                        <h4>基本参数</h4>
+                        <div class="parameter-item">
+                            <label>翼展(mm)</label>
+                            <input type="number" value="200" min="100" max="500">
+                        </div>
+                        <div class="parameter-item">
+                            <label>翼弦长(mm)</label>
+                            <input type="number" value="80" min="40" max="200">
+                        </div>
+                        <div class="parameter-item">
+                            <label>展弦比</label>
+                            <input type="number" value="2.5" step="0.1" min="1" max="5">
+                        </div>
+                        <div class="parameter-item">
+                            <label>扭转角(°)</label>
+                            <input type="number" value="15" min="0" max="45">
+                        </div>
+                    </div>
+                    <div class="parameter-group">
+                        <h4>翼型参数</h4>
+                        <div class="parameter-item">
+                            <label>最大厚度(%)</label>
+                            <input type="number" value="12" min="8" max="20">
+                        </div>
+                        <div class="parameter-item">
+                            <label>最大弯度(%)</label>
+                            <input type="number" value="4" min="0" max="10">
+                        </div>
+                        <div class="parameter-item">
+                            <label>前缘半径(mm)</label>
+                            <input type="number" value="1.5" step="0.1" min="0.5" max="5">
+                        </div>
+                    </div>
+                    <div class="parameter-group">
+                        <h4>材料属性</h4>
+                        <div class="parameter-item">
+                            <label>材料类型</label>
+                            <select>
+                                <option>碳纤维复合材料</option>
+                                <option>玻璃钢</option>
+                                <option>铝合金</option>
+                            </select>
+                        </div>
+                        <div class="parameter-item">
+                            <label>密度(g/cm³)</label>
+                            <input type="number" value="1.6" step="0.1" min="0.5" max="5">
+                        </div>
+                        <div class="parameter-item">
+                            <label>弹性模量(GPa)</label>
+                            <input type="number" value="230" min="50" max="500">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3D视图区域 -->
+            <div class="view-container">
+                <div class="view-controls">
+                    <div class="view-buttons">
+                        <button class="view-btn active" title="透视图">
+                            <i class="fas fa-cube"></i>
+                        </button>
+                        <button class="view-btn" title="俯视图">
+                            <i class="fas fa-arrow-down"></i>
+                        </button>
+                        <button class="view-btn" title="侧视图">
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                        <button class="view-btn" title="前视图">
+                            <i class="fas fa-arrow-alt-circle-right"></i>
+                        </button>
+                    </div>
+                    <div class="view-options">
+                        <button class="view-option" title="网格显示">
+                            <i class="fas fa-border-all"></i>
+                        </button>
+                        <button class="view-option" title="着色模式">
+                            <i class="fas fa-fill-drip"></i>
+                        </button>
+                        <button class="view-option" title="渲染质量">
+                            <i class="fas fa-sliders-h"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="design-canvas" class="canvas-container"></div>
+            </div>
+
+            <!-- 属性面板 -->
+            <div class="properties-panel">
+                <div class="panel-header">
+                    <h3>属性</h3>
+                    <button class="panel-toggle"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="properties-content">
+                    <div class="property-group">
+                        <h4>变换</h4>
+                        <div class="property-item">
+                            <label>位置 X</label>
+                            <input type="number" value="0" step="1">
+                        </div>
+                        <div class="property-item">
+                            <label>位置 Y</label>
+                            <input type="number" value="0" step="1">
+                        </div>
+                        <div class="property-item">
+                            <label>位置 Z</label>
+                            <input type="number" value="0" step="1">
+                        </div>
+                        <div class="property-item">
+                            <label>旋转</label>
+                            <input type="number" value="0" step="1">
+                        </div>
+                        <div class="property-item">
+                            <label>缩放</label>
+                            <input type="number" value="1" step="0.1">
+                        </div>
+                    </div>
+                    <div class="property-group">
+                        <h4>外观</h4>
+                        <div class="property-item">
+                            <label>颜色</label>
+                            <input type="color" value="#4CAF50">
+                        </div>
+                        <div class="property-item">
+                            <label>透明度</label>
+                            <input type="range" min="0" max="100" value="100">
+                        </div>
+                        <div class="property-item">
+                            <label>材质</label>
+                            <select>
+                                <option>哑光</option>
+                                <option>光泽</option>
+                                <option>金属</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部状态栏 -->
+        <div class="status-bar">
+            <div class="status-item">
+                <i class="fas fa-info-circle"></i>
+                <span>就绪</span>
+            </div>
+            <div class="status-item">
+                <i class="fas fa-ruler"></i>
+                <span>比例: 1:1</span>
+            </div>
+            <div class="status-item">
+                <i class="fas fa-crosshairs"></i>
+                <span>坐标: 0, 0, 0</span>
+            </div>
+            <div class="status-item">
+                <i class="fas fa-memory"></i>
+                <span>内存: 256MB</span>
+            </div>
+        </div>
+    </main>
+
+    <!-- 对话框模板 -->
+    <div id="wingDesignDialog" class="dialog">
+        <div class="dialog-content">
+            <div class="dialog-header">
+                <h2>翅膀设计</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="dialog-body">
+                <div class="parameter-group">
+                    <h3>基本参数</h3>
+                    <div class="parameter-item">
+                        <label>翅膀长度 (mm):</label>
+                        <input type="number" id="wingLength" min="10" max="200" value="50">
+                    </div>
+                    <div class="parameter-item">
+                        <label>翅膀宽度 (mm):</label>
+                        <input type="number" id="wingWidth" min="5" max="100" value="30">
+                    </div>
+                </div>
+                <div class="parameter-group">
+                    <h3>材料属性</h3>
+                    <div class="parameter-item">
+                        <label>材料类型:</label>
+                        <select id="materialType">
+                            <option value="chitinous">几丁质</option>
+                            <option value="membrane">膜质</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="dialog-footer">
+                <button class="dialog-btn apply-btn">应用</button>
+                <button class="dialog-btn cancel-btn">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 其他对话框 -->
+    <div id="structureAnalysisDialog" class="dialog">
+        <div class="dialog-content">
+            <div class="dialog-header">
+                <h2>结构分析</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="dialog-body">
+                <div class="analysis-group">
+                    <h3>应力分析</h3>
+                    <div class="analysis-item">
+                        <label>载荷类型:</label>
+                        <select id="loadType">
+                            <option value="static">静态载荷</option>
+                            <option value="dynamic">动态载荷</option>
+                        </select>
+                    </div>
+                    <div class="analysis-item">
+                        <label>应力显示:</label>
+                        <select id="stressDisplay">
+                            <option value="vonMises">Von Mises应力</option>
+                            <option value="principal">主应力</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="dialog-footer">
+                <button class="dialog-btn analyze-btn">分析</button>
+                <button class="dialog-btn cancel-btn">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="motionSimulationDialog" class="dialog">
+        <div class="dialog-content">
+            <div class="dialog-header">
+                <h2>运动仿真</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="dialog-body">
+                <div class="simulation-group">
+                    <h3>运动参数</h3>
+                    <div class="simulation-item">
+                        <label>扇动频率 (Hz):</label>
+                        <input type="number" id="flapFrequency" min="1" max="100" value="20">
+                    </div>
+                    <div class="simulation-item">
+                        <label>扇动角度 (°):</label>
+                        <input type="number" id="flapAngle" min="0" max="90" value="45">
+                    </div>
+                </div>
+            </div>
+            <div class="dialog-footer">
+                <button class="dialog-btn simulate-btn">开始仿真</button>
+                <button class="dialog-btn cancel-btn">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="optimizationDialog" class="dialog">
+        <div class="dialog-content">
+            <div class="dialog-header">
+                <h2>优化建议</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="dialog-body">
+                <div class="optimization-group">
+                    <h3>当前性能指标</h3>
+                    <div class="optimization-item">
+                        <label>升力系数:</label>
+                        <span id="liftCoefficient">0.85</span>
+                    </div>
+                    <div class="optimization-item">
+                        <label>能量效率:</label>
+                        <span id="energyEfficiency">76%</span>
+                    </div>
+                </div>
+                <div class="optimization-suggestions">
+                    <h3>优化建议</h3>
+                    <ul id="suggestionsList">
+                        <li>建议增加翅膀前缘刚度</li>
+                        <li>可适当减小翅膀重量</li>
+                        <li>优化翅膀扭转角度</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="dialog-footer">
+                <button class="dialog-btn apply-btn">应用建议</button>
+                <button class="dialog-btn cancel-btn">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/common.js"></script>
+</body>
+</html> 

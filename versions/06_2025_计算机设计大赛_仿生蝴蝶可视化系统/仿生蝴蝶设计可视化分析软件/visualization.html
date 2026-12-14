@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>仿生蝴蝶设计可视化分析系统 - 数据可视化</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/visualization.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <!-- 引入图表库 -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <!-- Three.js 库 -->
+    <script src="js/lib/three.min.js"></script>
+    <!-- Three.js 轨道控制器 -->
+    <script src="js/lib/OrbitControls.js"></script>
+</head>
+<body>
+    <div class="visualization-container">
+        <!-- 顶部工具栏 -->
+        <div class="top-toolbar">
+            <div class="project-controls">
+                <select id="projectSelect" class="styled-select">
+                <option value="">选择项目</option>
+                <option value="project1">蝴蝶A型号</option>
+                <option value="project2">蝴蝶B型号</option>
+                <option value="project3">蝴蝶C型号</option>
+            </select>
+                <div class="time-range">
+                    <input type="date" class="date-picker" id="startDate">
+                    <span>至</span>
+                    <input type="date" class="date-picker" id="endDate">
+                </div>
+            </div>
+            <div class="view-controls">
+                <button class="view-btn active" data-view="grid">
+                    <i class="fas fa-th-large"></i> 网格视图
+                </button>
+                <button class="view-btn" data-view="compact">
+                    <i class="fas fa-th"></i> 紧凑视图
+                </button>
+                <button class="view-btn" data-view="full">
+                    <i class="fas fa-expand"></i> 全屏视图
+                </button>
+            </div>
+        </div>
+
+        <!-- 主要内容区域 -->
+        <div class="main-content">
+            <!-- 左侧分析面板 -->
+            <div class="analysis-panel">
+                <div class="panel-header">
+                    <h3>分析工具</h3>
+                </div>
+                <div class="analysis-tools">
+                    <button class="tool-btn" data-tool="compare">
+                        <i class="fas fa-balance-scale"></i>
+                        对比分析
+                    </button>
+                    <button class="tool-btn" data-tool="trend">
+                        <i class="fas fa-chart-line"></i>
+                        趋势分析
+                    </button>
+                    <button class="tool-btn" data-tool="correlation">
+                        <i class="fas fa-project-diagram"></i>
+                        相关性分析
+                    </button>
+                    <button class="tool-btn" data-tool="prediction">
+                        <i class="fas fa-magic"></i>
+                        预测分析
+                    </button>
+                </div>
+                <div class="filter-section">
+                    <h4>数据筛选</h4>
+                    <div class="filter-group">
+                        <label>翅膀类型</label>
+                        <select class="filter-select">
+                            <option>所有类型</option>
+                            <option>前翅</option>
+                            <option>后翅</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>材料属性</label>
+                        <select class="filter-select">
+                            <option>全部材料</option>
+                            <option>几丁质</option>
+                            <option>复合材料</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>数据范围</label>
+                        <div class="range-slider">
+                            <input type="range" min="0" max="100" value="50">
+                            <span class="range-value">50%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 中央图表区域 -->
+            <div class="charts-container">
+                <div class="chart-row">
+                    <div class="chart-wrapper">
+                        <div class="chart-header">
+                            <h3>翅膀形态分析</h3>
+                            <div class="chart-controls">
+                                <button class="chart-btn"><i class="fas fa-download"></i></button>
+                                <button class="chart-btn"><i class="fas fa-expand"></i></button>
+                                <button class="chart-btn"><i class="fas fa-cog"></i></button>
+                            </div>
+                        </div>
+                        <canvas id="wingMorphologyChart"></canvas>
+                    </div>
+            <div class="chart-wrapper">
+                        <div class="chart-header">
+                            <h3>气动性能分析</h3>
+                <div class="chart-controls">
+                                <button class="chart-btn"><i class="fas fa-download"></i></button>
+                                <button class="chart-btn"><i class="fas fa-expand"></i></button>
+                                <button class="chart-btn"><i class="fas fa-cog"></i></button>
+                            </div>
+                        </div>
+                        <canvas id="aerodynamicsChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-row">
+                    <div class="chart-wrapper">
+                        <div class="chart-header">
+                            <h3>运动轨迹分析</h3>
+                            <div class="chart-controls">
+                                <button class="chart-btn"><i class="fas fa-download"></i></button>
+                                <button class="chart-btn"><i class="fas fa-expand"></i></button>
+                                <button class="chart-btn"><i class="fas fa-cog"></i></button>
+                            </div>
+                        </div>
+                        <canvas id="motionTrajectoryChart"></canvas>
+            </div>
+            <div class="chart-wrapper">
+                        <div class="chart-header">
+                            <h3>能量效率分析</h3>
+                <div class="chart-controls">
+                                <button class="chart-btn"><i class="fas fa-download"></i></button>
+                                <button class="chart-btn"><i class="fas fa-expand"></i></button>
+                                <button class="chart-btn"><i class="fas fa-cog"></i></button>
+                            </div>
+                        </div>
+                        <canvas id="energyEfficiencyChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧详情面板 -->
+            <div class="details-panel">
+                <div class="panel-header">
+                    <h3>详细信息</h3>
+                </div>
+                <div class="parameter-list">
+                    <div class="parameter-item">
+                        <span class="param-label">翅膀展长</span>
+                        <span class="param-value">120mm</span>
+                    </div>
+                    <div class="parameter-item">
+                        <span class="param-label">翅膀面积</span>
+                        <span class="param-value">4800mm²</span>
+                    </div>
+                    <div class="parameter-item">
+                        <span class="param-label">扇动频率</span>
+                        <span class="param-value">25Hz</span>
+                    </div>
+                    <div class="parameter-item">
+                        <span class="param-label">升力系数</span>
+                        <span class="param-value">1.8</span>
+                    </div>
+                </div>
+                <div class="analysis-results">
+                    <h4>分析结果</h4>
+                    <div class="result-item success">
+                        <i class="fas fa-check-circle"></i>
+                        <span>气动性能优秀</span>
+                    </div>
+                    <div class="result-item warning">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>能耗略高</span>
+                    </div>
+                    <div class="result-item info">
+                        <i class="fas fa-info-circle"></i>
+                        <span>建议优化翅膀材料</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部工具栏 -->
+        <div class="bottom-toolbar">
+            <div class="core-functions">
+                <button class="core-btn" id="paramOptimizeBtn">
+                    <i class="fas fa-sliders-h"></i> 仿生参数优化
+                </button>
+                <button class="core-btn" id="flightAnalysisBtn">
+                    <i class="fas fa-wind"></i> 飞行性能评估
+                </button>
+                <button class="core-btn" id="strengthAnalysisBtn">
+                    <i class="fas fa-layer-group"></i> 结构强度分析
+                </button>
+            </div>
+            <div class="export-options">
+                <button class="export-btn" data-type="excel">
+                    <i class="fas fa-file-excel"></i> 导出Excel
+                </button>
+                <button class="export-btn" data-type="pdf">
+                    <i class="fas fa-file-pdf"></i> 导出PDF
+                </button>
+                <button class="export-btn" data-type="image">
+                    <i class="fas fa-file-image"></i> 导出图片
+                </button>
+            </div>
+            <div class="view-options">
+                <button class="view-option-btn" title="刷新数据">
+                    <i class="fas fa-sync-alt"></i>
+                </button>
+                <button class="view-option-btn" title="自动更新">
+                    <i class="fas fa-clock"></i>
+                </button>
+                <button class="view-option-btn" title="设置">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div id="paramOptimizeDialog" class="dialog">
+        <div class="dialog-content">
+            <div class="dialog-header">
+                <h2>仿生参数优化</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="dialog-body">
+                <div class="param-group">
+                    <h3>翅膀参数</h3>
+                    <div class="param-row">
+                        <div class="param-item">
+                            <label>翅膀长度比</label>
+                            <div class="param-input">
+                                <input type="range" id="wingLengthRatio" min="0.8" max="1.2" step="0.01" value="1">
+                                <span class="param-value">1.00</span>
+                            </div>
+                        </div>
+                        <div class="param-item">
+                            <label>翅膀面积比</label>
+                            <div class="param-input">
+                                <input type="range" id="wingAreaRatio" min="0.8" max="1.2" step="0.01" value="1">
+                                <span class="param-value">1.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="param-group">
+                    <h3>运动参数</h3>
+                    <div class="param-row">
+                        <div class="param-item">
+                            <label>扇动频率 (Hz)</label>
+                            <div class="param-input">
+                                <input type="number" id="flapFrequency" min="10" max="50" value="25">
+                            </div>
+                        </div>
+                        <div class="param-item">
+                            <label>扇动角度 (°)</label>
+                            <div class="param-input">
+                                <input type="number" id="flapAngle" min="30" max="90" value="60">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="optimization-preview">
+                    <h3>优化结果预览</h3>
+                    <div class="preview-grid">
+                        <div class="preview-item">
+                            <h4>性能对比</h4>
+                            <div class="preview-chart">
+                                <canvas id="performanceComparisonChart"></canvas>
+                            </div>
+                            <div class="chart-legend">
+                                <span class="legend-item">
+                                    <span class="legend-dot current"></span> 当前参数
+                                </span>
+                                <span class="legend-item">
+                                    <span class="legend-dot optimized"></span> 优化后
+                                </span>
+                            </div>
+                        </div>
+                        <div class="preview-item">
+                            <h4>优化趋势</h4>
+                            <div class="preview-chart">
+                                <canvas id="optimizationTrendChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="dialog-footer">
+                <button class="dialog-btn optimize-btn">开始优化</button>
+                <button class="dialog-btn cancel-btn">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="flightAnalysisDialog" class="dialog">
+        <div class="dialog-content">
+            <div class="dialog-header">
+                <h2>飞行性能评估</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="dialog-body">
+                <div class="analysis-tabs">
+                    <button class="tab-btn active" data-tab="lift">升力分析</button>
+                    <button class="tab-btn" data-tab="drag">阻力分析</button>
+                    <button class="tab-btn" data-tab="efficiency">效率分析</button>
+                </div>
+                <div class="analysis-content">
+                    <div class="performance-chart">
+                        <canvas id="flightPerformanceChart"></canvas>
+                    </div>
+                    <div class="performance-metrics">
+                        <div class="metric-item">
+                            <span class="metric-label">升力系数</span>
+                            <span class="metric-value" id="liftCoeff">1.8</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">阻力系数</span>
+                            <span class="metric-value" id="dragCoeff">0.24</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">升阻比</span>
+                            <span class="metric-value" id="liftDragRatio">7.5</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="dialog-footer">
+                <button class="dialog-btn analyze-btn">分析</button>
+                <button class="dialog-btn cancel-btn">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="strengthAnalysisDialog" class="dialog">
+        <div class="dialog-content">
+            <div class="dialog-header">
+                <h2>结构强度分析</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="dialog-body">
+                <div class="analysis-layout">
+                    <div class="stress-chart">
+                        <div id="stressDistributionChart"></div>
+                    </div>
+                    <div class="analysis-params">
+                        <div class="param-group">
+                            <h3>载荷条件</h3>
+                            <div class="param-item">
+                                <label>
+                                    <input type="checkbox" id="aeroLoad" checked> 气动载荷
+                                </label>
+                            </div>
+                            <div class="param-item">
+                                <label>
+                                    <input type="checkbox" id="inertialLoad" checked> 惯性载荷
+                                </label>
+                            </div>
+                            <div class="param-item">
+                                <label>
+                                    <input type="checkbox" id="gravityLoad" checked> 重力载荷
+                                </label>
+                            </div>
+                        </div>
+                        <div class="param-group">
+                            <h3>材料属性</h3>
+                            <div class="param-item">
+                                <label>弹性模量 (GPa)</label>
+                                <input type="number" id="elasticModulus" value="2.5" step="0.1">
+                            </div>
+                            <div class="param-item">
+                                <label>泊松比</label>
+                                <input type="number" id="poissonRatio" value="0.3" step="0.01">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="analysis-results">
+                    <h3>分析结果</h3>
+                    <div class="results-grid">
+                        <div class="result-item">
+                            <span class="result-label">最大应力</span>
+                            <span class="result-value" id="maxStress">42.5 MPa</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">最大变形</span>
+                            <span class="result-value" id="maxDeformation">2.3 mm</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">安全系数</span>
+                            <span class="result-value" id="safetyFactor">2.8</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="dialog-footer">
+                <button class="dialog-btn analyze-btn">开始分析</button>
+                <button class="dialog-btn cancel-btn">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 修改 PDF导出对话框的内容 -->
+    <div id="exportPdfDialog" class="dialog">
+        <div class="dialog-content">
+            <div class="dialog-header">
+                <h2>导出PDF报告</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="dialog-body">
+                <div class="export-settings">
+                    <div class="setting-group">
+                        <h3>报告内容</h3>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" checked> 翅膀形态分析
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" checked> 气动性能分析
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" checked> 运动轨迹分析
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" checked> 能量效率分析
+                            </label>
+                        </div>
+                    </div>
+                    <div class="setting-group">
+                        <h3>报告格式</h3>
+                        <div class="format-options">
+                            <label class="radio-item">
+                                <input type="radio" name="format" value="a4" checked> A4纵向
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="format" value="a4-landscape"> A4横向
+                            </label>
+                        </div>
+                    </div>
+                    <div class="setting-group">
+                        <h3>其他选项</h3>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" checked> 包含页码
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" checked> 包含时间戳
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox"> 添加水印
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="dialog-footer">
+                <button class="dialog-btn export-btn">
+                    <i class="fas fa-file-pdf"></i> 导出PDF
+                </button>
+                <button class="dialog-btn cancel-btn">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 设置对话框 -->
+    <div id="settingsDialog" class="dialog">
+        <div class="dialog-content">
+            <div class="dialog-header">
+                <h2>系统设置</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="dialog-body">
+                <div class="settings-tabs">
+                    <button class="tab-btn active" data-tab="general">常规设置</button>
+                    <button class="tab-btn" data-tab="display">显示设置</button>
+                    <button class="tab-btn" data-tab="analysis">分析设置</button>
+                </div>
+                <div class="tab-content active" id="generalTab">
+                    <div class="setting-group">
+                        <h3>基本设置</h3>
+                        <div class="setting-item">
+                            <label>自动保存间隔</label>
+                            <select class="styled-select">
+                                <option>5分钟</option>
+                                <option>10分钟</option>
+                                <option>15分钟</option>
+                                <option>30分钟</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label>数据更新频率</label>
+                            <select class="styled-select">
+                                <option>实时</option>
+                                <option>每5秒</option>
+                                <option>每10秒</option>
+                                <option>每30秒</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="dialog-footer">
+                <button class="dialog-btn save-btn">保存设置</button>
+                <button class="dialog-btn cancel-btn">取消</button>
+            </div>
+        </div>
+    </div>
+    <script src="js/common.js"></script>
+    <script src="js/visualization.js"></script>
+</body>
+</html> 

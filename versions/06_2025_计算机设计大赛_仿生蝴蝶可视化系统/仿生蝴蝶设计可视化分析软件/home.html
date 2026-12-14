@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>仿生蝴蝶设计可视化分析软件 - 首页</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <main class="main-content">
+        <!-- 欢迎信息区域 -->
+        <div class="welcome-section">
+            <h1>欢迎回来，<span id="userName">用户</span></h1>
+            <p class="welcome-subtitle">开始您的仿生设计之旅</p>
+        </div>
+
+        <!-- 功能模块区域 -->
+        <div class="feature-grid">
+            <div class="feature-card design">
+                <div class="card-icon">
+                    <i class="fas fa-pencil-ruler"></i>
+                </div>
+                <h3>快速设计</h3>
+                <p>使用智能模板快速开始您的设计</p>
+                <div class="card-actions">
+                    <a href="design.html" class="action-btn">开始设计</a>
+                    <button class="template-btn">选择模板</button>
+                </div>
+            </div>
+
+            <div class="feature-card analysis">
+                <div class="card-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>性能分析</h3>
+                <p>深入分析设计性能参数</p>
+                <div class="card-actions">
+                    <a href="visualization.html" class="action-btn">查看分析</a>
+                    <button class="compare-btn">性能对比</button>
+                </div>
+            </div>
+
+            <div class="feature-card simulation">
+                <div class="card-icon">
+                    <i class="fas fa-wind"></i>
+                </div>
+                <h3>气动模拟</h3>
+                <p>实时模拟飞行状态</p>
+                <div class="card-actions">
+                    <button class="simulate-btn">开始模拟</button>
+                </div>
+            </div>
+
+            <div class="feature-card optimization">
+                <div class="card-icon">
+                    <i class="fas fa-magic"></i>
+                </div>
+                <h3>智能优化</h3>
+                <p>智能辅助设计优化</p>
+                <div class="card-actions">
+                    <button class="optimize-btn">一键优化</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 最近项目和教程区域 -->
+        <div class="content-grid">
+            <div class="recent-projects">
+                <div class="section-header">
+                    <h2>最近项目</h2>
+                    <a href="#" class="view-all">查看全部</a>
+                </div>
+                <div class="project-list">
+                    <div class="project-card">
+                        <div class="project-preview">
+                            <img src="./img/1.jpg" alt="蝴蝶翅膀设计预览">
+                            <span class="project-status new">新建</span>
+                        </div>
+                        <div class="project-info">
+                            <h4>帝王蝶仿生翼型设计</h4>
+                            <p>最后编辑：2024-03-21 15:30</p>
+                            <div class="project-tags">
+                                <span class="tag">大型翼展</span>
+                                <span class="tag">低雷诺数</span>
+                                <span class="tag">升力优化</span>
+                            </div>
+                        </div>
+                    </div>
+
+                
+                </div>
+            </div>
+
+            <div class="tutorials">
+                <div class="section-header">
+                    <h2>设计教程</h2>
+                    <a href="#" class="view-all">更多教程</a>
+                </div>
+                <div class="tutorial-list">
+                    <div class="tutorial-card">
+                        <div class="tutorial-icon">
+                            <i class="fas fa-play-circle"></i>
+                        </div>
+                        <div class="tutorial-content">
+                            <h4>基础设计入门</h4>
+                            <p>学习基本的设计流程和工具使用</p>
+                            <div class="tutorial-meta">
+                                <span><i class="fas fa-clock"></i> 15分钟</span>
+                                <span><i class="fas fa-star"></i> 初级</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tutorial-card">
+                        <div class="tutorial-icon">
+                            <i class="fas fa-play-circle"></i>
+                        </div>
+                        <div class="tutorial-content">
+                            <h4>高级性能优化</h4>
+                            <p>深入了解性能优化技巧</p>
+                            <div class="tutorial-meta">
+                                <span><i class="fas fa-clock"></i> 25分钟</span>
+                                <span><i class="fas fa-star"></i> 高级</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 快速操作面板 -->
+        <div class="quick-actions">
+            <button class="action-item">
+                <i class="fas fa-file-import"></i>
+                <span>导入模型</span>
+            </button>
+            <button class="action-item">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <span>上传数据</span>
+            </button>
+            <button class="action-item">
+                <i class="fas fa-share-alt"></i>
+                <span>分享项目</span>
+            </button>
+            <button class="action-item">
+                <i class="fas fa-question-circle"></i>
+                <span>帮助中心</span>
+            </button>
+        </div>
+    </main>
+    <script src="js/common.js"></script>
+    <script src="js/home.js"></script>
+</body>
+</html> 
